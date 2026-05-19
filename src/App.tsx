@@ -115,8 +115,22 @@ const Preloader = ({ onDone }: { onDone: () => void }) => {
 /* ── Page Transition Wrapper ─────────────────────────────────── */
 const pageVariants = {
   initial: { opacity: 0, y: 18 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.4, 0, 0.2, 1] } },
-  exit:    { opacity: 0, y: -12, transition: { duration: 0.3, ease: [0.4, 0, 0.2, 1] } },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.45,
+      ease: "easeInOut",
+    },
+  },
+  exit: {
+    opacity: 0,
+    y: -12,
+    transition: {
+      duration: 0.3,
+      ease: "easeInOut",
+    },
+  },
 };
 
 const AnimatedRoutes = () => {
@@ -130,15 +144,15 @@ const AnimatedRoutes = () => {
     <AnimatePresence mode="wait">
       <motion.div key={location.pathname} variants={pageVariants} initial="initial" animate="animate" exit="exit">
         <Routes location={location}>
-          <Route path="/"            element={<Home />} />
-          <Route path="/about"       element={<About />} />
-          <Route path="/services"    element={<Services />} />
-          <Route path="/portfolio"   element={<Portfolio />} />
-          <Route path="/team"        element={<Team />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/team" element={<Team />} />
           <Route path="/technologies" element={<Technologies />} />
-          <Route path="/process"     element={<Process />} />
+          <Route path="/process" element={<Process />} />
           <Route path="/testimonials" element={<Testimonials />} />
-          <Route path="/contact"     element={<Contact />} />
+          <Route path="/contact" element={<Contact />} />
         </Routes>
       </motion.div>
     </AnimatePresence>
