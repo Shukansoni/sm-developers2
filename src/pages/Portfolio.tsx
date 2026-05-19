@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import SEO from '../components/SEO';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import { ExternalLink, ArrowRight, Globe, Code2, Zap, MonitorPlay } from 'lucide-react';
@@ -52,6 +53,10 @@ const Portfolio = () => {
 
   return (
     <div className="relative bg-[#0A1628]">
+      <SEO 
+        title="Portfolio" 
+        description="Explore our latest digital projects, including web applications, e-commerce platforms, and innovative business solutions." 
+      />
       <PageHeader 
         title="Our Portfolio"
         subtitle="Explore our latest projects and see how we've helped businesses achieve their digital goals with innovative, scalable solutions."

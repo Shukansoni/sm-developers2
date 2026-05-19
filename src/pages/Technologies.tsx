@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import { Cpu, Shield, Zap, RefreshCw } from 'lucide-react';
 
@@ -48,6 +49,10 @@ const Technologies = () => {
 
   return (
     <div className="relative bg-[#0A1628]">
+      <SEO 
+        title="Technologies" 
+        description="Discover the cutting-edge technologies, frameworks, and databases we use to build scalable, high-performance digital products." 
+      />
       <PageHeader 
         title="Our Tech Stack"
         subtitle="We leverage the latest and most powerful technologies to build secure, scalable, and high-performance digital solutions."

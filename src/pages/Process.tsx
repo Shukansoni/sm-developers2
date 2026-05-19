@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import {
   MessageSquare, Lightbulb, PenTool, Code2, ShieldCheck, Rocket, 
@@ -69,6 +70,10 @@ const Process = () => {
 
   return (
     <div className="relative bg-[#0A1628]">
+      <SEO 
+        title="Our Process" 
+        description="Learn about our systematic, agile development process. From discovery to deployment, we ensure transparency and quality at every step." 
+      />
       <PageHeader 
         title="Our Process"
         subtitle="We follow a systematic, agile approach to turn your vision into a successful digital reality. Transparency and quality at every step."

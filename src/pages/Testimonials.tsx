@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import { Star, Quote, ChevronLeft, ChevronRight, Users, MessageCircle } from 'lucide-react';
 
@@ -70,6 +71,10 @@ const Testimonials = () => {
 
   return (
     <div className="relative bg-[#0A1628]">
+      <SEO 
+        title="Client Reviews" 
+        description="Read success stories and testimonials from clients who have transformed their businesses with SM Developers." 
+      />
       <PageHeader 
         title="Client Reviews"
         subtitle="Don't just take our word for it. Hear from the businesses we've helped transform through innovative digital solutions."

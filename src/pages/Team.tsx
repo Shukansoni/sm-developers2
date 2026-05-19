@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import { Github, Instagram, Mail, Phone, Code2, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -31,6 +32,10 @@ const teamMembers = [
 const Team = () => {
   return (
     <div className="relative bg-[#0A1628]">
+      <SEO 
+        title="Our Team" 
+        description="Meet the brilliant minds and full stack developers behind SM Developers, dedicated to bringing your digital vision to life." 
+      />
       <PageHeader 
         title="Our Team"
         subtitle="Meet the brilliant minds behind SM Developers. Our team of passionate innovators are dedicated to bringing your vision to life."

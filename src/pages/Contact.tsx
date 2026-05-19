@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import { Mail, MapPin, Phone, Send, CheckCircle2, MessageSquare, Clock, Globe } from 'lucide-react';
 
@@ -34,6 +35,10 @@ const Contact = () => {
 
   return (
     <div className="relative bg-[#0A1628]">
+      <SEO 
+        title="Contact Us" 
+        description="Get in touch with SM Developers. Let's discuss your project and build something extraordinary together." 
+      />
       <PageHeader 
         title="Let's Talk"
         subtitle="Ready to transform your ideas into reality? Get in touch with us to discuss your project, and let's build something extraordinary together."

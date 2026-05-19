@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 import {
   Globe, Code2, ShoppingCart, Search, Megaphone, Palette, Bot,
   Monitor, Layers, FileText, RefreshCw, Database, Settings, Users,

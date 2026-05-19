@@ -2,10 +2,11 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 import {
   Target, Eye, Lightbulb, Award, Users, Rocket,
   CheckCircle2, ArrowRight, Globe, Code2, Bot,
-  TrendingUp, Palette, Search
+  TrendingUp, Palette, Search, Shield, Zap
 } from 'lucide-react';
 
 const services = [
@@ -17,36 +18,19 @@ const services = [
   { icon: TrendingUp, title: 'Digital Growth', color: 'from-yellow-400 to-red-500' },
 ];
 
-const whyChooseUs = [
-  {
-    icon: Lightbulb,
-    title: 'Innovative Solutions',
-    desc: 'We leverage cutting-edge technology and creative thinking to deliver solutions that set you apart.'
-  },
-  {
-    icon: Users,
-    title: 'Expert Team',
-    desc: 'Our team of skilled developers, designers, and strategists bring years of experience to every project.'
-  },
-  {
-    icon: Award,
-    title: 'Quality Assured',
-    desc: 'Rigorous testing and quality control ensure every deliverable meets the highest standards.'
-  },
-  {
-    icon: Rocket,
-    title: 'Fast Delivery',
-    desc: 'Agile methodology and efficient processes enable us to deliver projects on time, every time.'
-  },
-];
 
 const timeline = [
-  { year: '2020', title: 'Founded', desc: 'SM Developers was born with a vision to transform digital experiences.' },
-  { year: '2021', title: 'First Major Project', desc: 'Delivered our first enterprise-level web application successfully.' },
-  { year: '2022', title: 'Team Expansion', desc: 'Grew our team with talented developers and designers.' },
+  { year: '2022', title: 'The Inception', desc: 'Founded with a vision to revolutionize the digital landscape.' },
   { year: '2023', title: 'AI Integration', desc: 'Pioneered AI-powered solutions for business automation.' },
   { year: '2024', title: 'Global Reach', desc: 'Expanded services internationally with clients worldwide.' },
-  { year: '2025', title: 'Innovation Hub', desc: 'Established as a leading digital innovation studio.' },
+  { year: '2025', title: 'Innovation Hub', desc: 'Established as a leading digital innovation studio.' }
+];
+
+const whyChooseUs = [
+  { icon: Shield, title: 'Trusted Quality', desc: 'Delivering enterprise-grade solutions with rigorous quality assurance.' },
+  { icon: Users, title: 'Expert Team', desc: 'A dedicated team of senior developers, designers, and strategists.' },
+  { icon: Zap, title: 'Fast Delivery', desc: 'Agile methodologies ensuring rapid and efficient project completion.' },
+  { icon: Globe, title: 'Global Standards', desc: 'Adhering to international best practices in coding and design.' }
 ];
 
 const About = () => {
@@ -59,8 +43,12 @@ const About = () => {
   const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
   return (
-    <div className="relative">
-      <PageHeader
+    <div className="relative bg-[#0A1628]">
+      <SEO 
+        title="About Us" 
+        description="Learn about SM Developers, our mission, vision, and the journey of building future-ready digital experiences." 
+      />
+      <PageHeader 
         title="About Us"
         subtitle="Discover the story behind SM Developers — a premium digital agency dedicated to transforming businesses through technology and innovation."
         breadcrumbs={[{ label: 'About Us' }]}

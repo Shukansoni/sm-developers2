@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import SEO from '../components/SEO';
 import {
   Code2, Globe, Rocket, Users, Layers, ArrowRight, Zap, Shield, Sparkles,
   Terminal, Database, Cloud, Bot, TrendingUp, ChevronDown, CheckCircle2,
@@ -59,6 +60,10 @@ const Home = () => {
 
   return (
     <div className="relative">
+      <SEO 
+        title="Home" 
+        description="SM Developers is a premium digital agency delivering cutting-edge solutions in Web Development, Software Development, and AI Automation." 
+      />
       {/* ── HERO SECTION ────────────────────────────────────────────── */}
       <section className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
         {/* Background Effects */}
