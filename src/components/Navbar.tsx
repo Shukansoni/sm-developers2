@@ -29,6 +29,17 @@ const Navbar = () => {
 
   useEffect(() => { setIsOpen(false); }, [location]);
 
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
   return (
     <>
       <motion.nav
@@ -146,7 +157,7 @@ const Navbar = () => {
             {/* Glow orb */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-cyan-500/8 rounded-full blur-[100px] pointer-events-none" />
 
-            <div className="flex flex-col h-full px-6 pt-28 pb-10">
+            <div className="flex flex-col h-full overflow-y-auto no-scrollbar px-6 pt-28 pb-10">
               <div className="space-y-2 flex-1">
                 {[...navLinks, { name: 'Contact', path: '/contact' }].map((link, i) => {
                   const isActive = location.pathname === link.path;

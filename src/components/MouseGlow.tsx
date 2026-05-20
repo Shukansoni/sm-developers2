@@ -1,7 +1,9 @@
-import { useRef, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 const MouseGlow = () => {
+  const [isMobile, setIsMobile] = useState(true);
+
   const outerX = useMotionValue(-500);
   const outerY = useMotionValue(-500);
   const innerX = useMotionValue(-500);
@@ -12,6 +14,20 @@ const MouseGlow = () => {
   const smoothY = useSpring(outerY, springConfig);
 
   useEffect(() => {
+    const checkDevice = () => {
+      const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      const isSmallScreen = window.innerWidth < 1024;
+      setIsMobile(isTouch || isSmallScreen);
+    };
+
+    checkDevice();
+    window.addEventListener('resize', checkDevice);
+    return () => window.removeEventListener('resize', checkDevice);
+  }, []);
+
+  useEffect(() => {
+    if (isMobile) return;
+
     const move = (e: MouseEvent) => {
       outerX.set(e.clientX);
       outerY.set(e.clientY);
@@ -20,7 +36,9 @@ const MouseGlow = () => {
     };
     window.addEventListener('mousemove', move);
     return () => window.removeEventListener('mousemove', move);
-  }, [outerX, outerY, innerX, innerY]);
+  }, [outerX, outerY, innerX, innerY, isMobile]);
+
+  if (isMobile) return null;
 
   return (
     <>

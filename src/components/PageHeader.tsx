@@ -98,8 +98,8 @@ const PageHeader = ({ title, subtitle, breadcrumbs, badge }: PageHeaderProps) =>
             <motion.span
               key={i}
               className="inline-block mr-4 gradient-text"
-              initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 + i * 0.12, ease: [0.4, 0, 0.2, 1] }}
             >
               {word}

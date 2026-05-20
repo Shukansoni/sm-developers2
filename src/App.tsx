@@ -134,16 +134,24 @@ const pageVariants = {
   },
 };
 
+const ScrollToTopHelper = () => {
+  useEffect(() => {
+    const html = document.documentElement;
+    const originalScrollBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    html.style.scrollBehavior = originalScrollBehavior;
+  }, []);
+  return null;
+};
+
 const AnimatedRoutes = () => {
   const location = useLocation();
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [location.pathname]);
 
   return (
     <AnimatePresence mode="wait">
       <motion.div key={location.pathname} variants={pageVariants} initial="initial" animate="animate" exit="exit">
+        <ScrollToTopHelper />
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -171,10 +179,10 @@ function App() {
       </AnimatePresence>
 
       {!isLoading && (
-        <div className="min-h-screen bg-[#0A1628] relative overflow-hidden">
+        <div className="min-h-screen bg-[#0A1628] relative overflow-hidden flex flex-col">
           <MouseGlow />
           <Navbar />
-          <main>
+          <main className="flex-grow min-h-[70vh]">
             <AnimatedRoutes />
           </main>
           <Footer />

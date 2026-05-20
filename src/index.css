@@ -41,7 +41,6 @@
    RESET & BASE
    ============================================ */
 html {
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -581,4 +580,15 @@ body {
 
 @media (max-width: 480px) {
   .font-orbitron { letter-spacing: -0.01em; }
+}
+
+/* ============================================
+   SCROLLBAR UTILITIES
+   ============================================ */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

@@ -235,7 +235,7 @@ const About = () => {
                   className={`relative flex items-center justify-between md:justify-normal gap-8 md:gap-0 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
                 >
                   {/* Content Box */}
-                  <div className={`w-[calc(100%-80px)] md:w-5/12 ${index % 2 === 0 ? 'md:text-right md:pr-16' : 'md:text-left md:pl-16'}`}>
+                  <div className={`ml-auto md:ml-0 w-[calc(100%-80px)] md:w-5/12 ${index % 2 === 0 ? 'md:text-right md:pr-16' : 'md:text-left md:pl-16'}`}>
                     <div className="glass-card rounded-3xl p-8 hover:border-cyan-500/30">
                       <div className="inline-block px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-orbitron font-bold text-sm mb-4">
                         {item.year}
@@ -246,7 +246,7 @@ const About = () => {
                   </div>
 
                   {/* Dot */}
-                  <div className="absolute left-0 md:left-1/2 -translate-x-1/2 w-[76px] flex justify-center z-10">
+                  <div className="absolute left-[38px] md:left-1/2 -translate-x-1/2 w-[76px] flex justify-center z-10">
                     <div className="w-14 h-14 rounded-full bg-[#0D1B2E] border-4 border-cyan-500 flex items-center justify-center shadow-[0_0_20px_rgba(0,217,255,0.3)]">
                       <CheckCircle2 size={24} className="text-white" />
                     </div>

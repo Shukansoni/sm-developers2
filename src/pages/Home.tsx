@@ -100,8 +100,8 @@ const Home = () => {
                   <motion.span
                     key={i}
                     className={`inline-block mr-3 ${['Businesses', 'Technology', 'Innovation'].includes(word) ? 'gradient-text' : 'text-white'}`}
-                    initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: i * 0.1, ease: [0.4, 0, 0.2, 1] }}
                   >
                     {word}
