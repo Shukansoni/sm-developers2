@@ -126,7 +126,7 @@ const Testimonials = () => {
       {/* ── FEATURED CAROUSEL ────────────────────────────────────────── */}
       <section className="py-20 relative overflow-hidden bg-[#0D1B2E]">
         <div className="absolute inset-0 circuit-bg opacity-15" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-cyan-500/5 rounded-full blur-[120px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[140px] md:w-[800px] md:h-[400px] bg-cyan-500/5 rounded-full blur-[70px] md:blur-[120px]" />
         
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">

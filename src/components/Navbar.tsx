@@ -52,9 +52,9 @@ const Navbar = () => {
         <div
           ref={navRef}
           className={`w-full max-w-7xl transition-all duration-500 rounded-2xl ${
-            scrolled
-              ? 'glass-strong shadow-2xl shadow-black/40 py-3 px-6'
-              : 'bg-transparent py-4 px-2'
+            scrolled && !isOpen
+              ? 'glass-strong shadow-2xl shadow-black/40 py-3 px-4 lg:px-6'
+              : 'bg-transparent py-4 px-4 lg:px-6'
           }`}
         >
           <div className="flex items-center justify-between">
@@ -155,10 +155,10 @@ const Navbar = () => {
             style={{ background: 'rgba(10,22,40,0.97)', backdropFilter: 'blur(30px)' }}
           >
             {/* Glow orb */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-cyan-500/8 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[250px] h-[250px] md:w-[400px] md:h-[400px] bg-cyan-500/8 rounded-full blur-[70px] md:blur-[100px] pointer-events-none" />
 
-            <div className="flex flex-col h-full overflow-y-auto no-scrollbar px-6 pt-28 pb-10">
-              <div className="space-y-2 flex-1">
+            <div className="flex flex-col h-full overflow-hidden px-6 pt-28 pb-6">
+              <div className="flex-1 overflow-y-auto no-scrollbar space-y-2 pr-1">
                 {[...navLinks, { name: 'Contact', path: '/contact' }].map((link, i) => {
                   const isActive = location.pathname === link.path;
                   return (
@@ -189,7 +189,7 @@ const Navbar = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="pt-6 border-t border-white/5"
+                className="pt-4 mt-4 border-t border-white/5 shrink-0"
               >
                 <Link to="/contact" className="btn-primary w-full text-base py-4 justify-center">
                   🚀 Start Your Project

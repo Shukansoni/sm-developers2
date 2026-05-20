@@ -50,7 +50,7 @@ const Contact = () => {
         {/* Background Maps / World Graphic */}
         <div className="absolute inset-0 opacity-5 pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'100%25\' height=\'100%25\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cdefs%3E%3Cpattern id=\'grid\' width=\'40\' height=\'40\' patternUnits=\'userSpaceOnUse\'%3E%3Cpath d=\'M 40 0 L 0 0 0 40\' fill=\'none\' stroke=\'%23ffffff\' stroke-width=\'1\'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width=\'100%25\' height=\'100%25\' fill=\'url(%23grid)\' /%3E%3C/svg%3E")' }} />
         <div className="absolute top-0 right-0 w-1/2 h-full opacity-20 pointer-events-none flex items-center justify-center">
-           <Globe size={800} strokeWidth={0.5} className="text-cyan-500 animate-[spin_120s_linear_infinite]" />
+           <Globe size={800} strokeWidth={0.5} className="text-cyan-500 hidden md:block md:animate-[spin_120s_linear_infinite]" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -150,8 +150,8 @@ const Contact = () => {
                 className="glass-strong rounded-[2.5rem] p-8 md:p-12 border border-cyan-500/20 shadow-2xl relative overflow-hidden"
               >
                 {/* Form Glow Background */}
-                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
-                <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
+                <div className="absolute top-0 right-0 w-[250px] h-[250px] md:w-[400px] md:h-[400px] bg-cyan-500/10 rounded-full blur-[70px] md:blur-[100px] pointer-events-none" />
+                <div className="absolute bottom-0 left-0 w-[250px] h-[250px] md:w-[400px] md:h-[400px] bg-purple-500/10 rounded-full blur-[70px] md:blur-[100px] pointer-events-none" />
 
                 <h3 className="font-orbitron text-2xl font-bold text-white mb-8 relative z-10">Send us a Message</h3>
 

@@ -72,13 +72,13 @@ const Home = () => {
         <div className="absolute inset-0 grid-bg opacity-30" />
         
         {/* Orbs */}
-        <div className="absolute top-[10%] left-[10%] w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[140px] animate-pulse" />
-        <div className="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-[10%] left-[10%] w-[250px] h-[250px] md:w-[600px] md:h-[600px] bg-cyan-500/10 rounded-full blur-[80px] md:blur-[140px] md:animate-pulse" />
+        <div className="absolute bottom-[10%] right-[10%] w-[200px] h-[200px] md:w-[500px] md:h-[500px] bg-purple-500/10 rounded-full blur-[70px] md:blur-[120px] md:animate-pulse" style={{ animationDelay: '1s' }} />
 
         {/* Floating geometric shapes */}
-        <motion.div className="absolute top-32 left-[15%] w-16 h-16 border-2 border-cyan-500/30 rounded-xl float-animation" />
-        <motion.div className="absolute top-48 right-[12%] w-10 h-10 border-2 border-purple-500/30 rounded-full float-reverse" />
-        <motion.div className="absolute bottom-40 left-[20%] w-12 h-12 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-lg float-animation float-delay-2" />
+        <motion.div className="absolute top-32 left-[15%] w-16 h-16 border-2 border-cyan-500/30 rounded-xl float-animation hidden md:block" />
+        <motion.div className="absolute top-48 right-[12%] w-10 h-10 border-2 border-purple-500/30 rounded-full float-reverse hidden md:block" />
+        <motion.div className="absolute bottom-40 left-[20%] w-12 h-12 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-lg float-animation float-delay-2 hidden md:block" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">

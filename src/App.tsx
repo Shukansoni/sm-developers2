@@ -41,8 +41,8 @@ const Preloader = ({ onDone }: { onDone: () => void }) => {
       <div className="absolute inset-0 grid-bg opacity-20" />
 
       {/* Glow orbs */}
-      <div className="absolute top-1/3 left-1/3 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[130px] animate-pulse" />
-      <div className="absolute bottom-1/3 right-1/3 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '1s' }} />
+      <div className="absolute top-1/3 left-1/3 w-[250px] h-[250px] md:w-[500px] md:h-[500px] bg-cyan-500/10 rounded-full blur-[80px] md:blur-[130px] md:animate-pulse" />
+      <div className="absolute bottom-1/3 right-1/3 w-[200px] h-[200px] md:w-[400px] md:h-[400px] bg-purple-500/10 rounded-full blur-[70px] md:blur-[120px] md:animate-pulse" style={{ animationDelay: '1s' }} />
 
       {/* Scan line */}
       <motion.div

@@ -48,8 +48,8 @@ const Team = () => {
         <div className="absolute inset-0 circuit-bg opacity-10" />
         
         {/* Large floating orbs */}
-        <div className="absolute top-20 left-[10%] w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[140px]" />
-        <div className="absolute bottom-20 right-[10%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[140px]" />
+        <div className="absolute top-20 left-[10%] w-[250px] h-[250px] md:w-[500px] md:h-[500px] bg-cyan-500/10 rounded-full blur-[80px] md:blur-[140px]" />
+        <div className="absolute bottom-20 right-[10%] w-[200px] h-[200px] md:w-[500px] md:h-[500px] bg-purple-500/10 rounded-full blur-[70px] md:blur-[140px]" />
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">

@@ -142,7 +142,7 @@ const About = () => {
               viewport={{ once: true }}
               className="glass-card rounded-[2.5rem] p-12 relative overflow-hidden group"
             >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px] group-hover:bg-cyan-500/20 transition-colors duration-500" />
+              <div className="absolute top-0 right-0 w-36 h-36 md:w-64 md:h-64 bg-cyan-500/10 rounded-full blur-[50px] md:blur-[80px] group-hover:bg-cyan-500/20 transition-colors duration-500" />
               <div className="relative z-10">
                 <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center mb-8 shadow-lg shadow-cyan-500/25 group-hover:scale-110 transition-transform duration-500">
                   <Target size={36} className="text-white" />
@@ -161,7 +161,7 @@ const About = () => {
               transition={{ delay: 0.1 }}
               className="glass-card rounded-[2.5rem] p-12 relative overflow-hidden group"
             >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-[80px] group-hover:bg-purple-500/20 transition-colors duration-500" />
+              <div className="absolute top-0 right-0 w-36 h-36 md:w-64 md:h-64 bg-purple-500/10 rounded-full blur-[50px] md:blur-[80px] group-hover:bg-purple-500/20 transition-colors duration-500" />
               <div className="relative z-10">
                 <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center mb-8 shadow-lg shadow-purple-500/25 group-hover:scale-110 transition-transform duration-500">
                   <Eye size={36} className="text-white" />

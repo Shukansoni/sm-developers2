@@ -32,8 +32,8 @@ const Footer = () => {
             className="glass-strong rounded-3xl p-10 md:p-14 relative overflow-hidden text-center"
           >
             {/* Glow orb */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[250px] bg-purple-500/15 rounded-full blur-[100px] pointer-events-none" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[200px] bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[125px] md:w-[600px] md:h-[250px] bg-purple-500/15 rounded-full blur-[70px] md:blur-[100px] pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[100px] md:w-[400px] md:h-[200px] bg-cyan-500/10 rounded-full blur-[50px] md:blur-[80px] pointer-events-none" />
 
             <div className="relative">
               <span className="section-label mb-5 inline-flex">Ready to Build?</span>

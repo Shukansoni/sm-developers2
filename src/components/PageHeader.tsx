@@ -20,30 +20,30 @@ const PageHeader = ({ title, subtitle, breadcrumbs, badge }: PageHeaderProps) =>
       <div className="absolute inset-0 circuit-bg opacity-15" />
 
       {/* Gradient orbs */}
-      <div className="absolute top-10 left-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[140px] animate-pulse" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '1.5s' }} />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[200px] bg-blue-500/5 rounded-full blur-[80px]" />
+      <div className="absolute top-10 left-1/4 w-[250px] h-[250px] md:w-[500px] md:h-[500px] bg-cyan-500/10 rounded-full blur-[80px] md:blur-[140px] md:animate-pulse" />
+      <div className="absolute bottom-0 right-1/4 w-[200px] h-[200px] md:w-[400px] md:h-[400px] bg-purple-500/10 rounded-full blur-[70px] md:blur-[120px] md:animate-pulse" style={{ animationDelay: '1.5s' }} />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[100px] md:w-[600px] md:h-[200px] bg-blue-500/5 rounded-full blur-[60px] md:blur-[80px]" />
 
       {/* Floating geometry */}
       <motion.div
         animate={{ y: [-15, 15, -15], rotate: [0, 8, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-28 left-[6%] w-14 h-14 border border-cyan-500/20 rounded-xl"
+        className="absolute top-28 left-[6%] w-14 h-14 border border-cyan-500/20 rounded-xl hidden md:block"
       />
       <motion.div
         animate={{ y: [12, -12, 12], rotate: [0, -5, 0] }}
         transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        className="absolute top-36 right-[8%] w-10 h-10 border border-purple-500/25 rounded-full"
+        className="absolute top-36 right-[8%] w-10 h-10 border border-purple-500/25 rounded-full hidden md:block"
       />
       <motion.div
         animate={{ y: [-8, 8, -8] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-        className="absolute bottom-16 left-[18%] w-8 h-8 bg-blue-500/10 rounded-lg rotate-12"
+        className="absolute bottom-16 left-[18%] w-8 h-8 bg-blue-500/10 rounded-lg rotate-12 hidden md:block"
       />
       <motion.div
         animate={{ y: [10, -10, 10], rotate: [45, 90, 45] }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-        className="absolute bottom-20 right-[20%] w-6 h-6 border border-cyan-400/20 rotate-45"
+        className="absolute bottom-20 right-[20%] w-6 h-6 border border-cyan-400/20 rotate-45 hidden md:block"
       />
 
       {/* Horizontal glow line */}
