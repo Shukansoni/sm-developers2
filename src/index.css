@@ -73,30 +73,44 @@ body {
    GLASSMORPHISM
    ============================================ */
 .glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(13, 27, 46, 0.92);
   border: 1px solid var(--glass-border);
 }
 
 .glass-strong {
-  background: var(--glass-strong-bg);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
+  background: rgba(13, 27, 46, 0.97);
   border: 1px solid var(--glass-strong-border);
 }
 
 .glass-card {
-  background: rgba(13,27,46,0.6);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(0,217,255,0.1);
+  background: rgba(13, 27, 46, 0.94);
+  border: 1px solid rgba(0, 217, 255, 0.1);
   transition: all var(--transition-smooth);
 }
 
+@media (min-width: 1024px) {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-strong {
+    background: var(--glass-strong-bg);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+  }
+
+  .glass-card {
+    background: rgba(13, 27, 46, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+}
+
 .glass-card:hover {
-  border-color: rgba(0,217,255,0.3);
-  box-shadow: 0 20px 60px rgba(0,217,255,0.08), 0 0 0 1px rgba(0,217,255,0.15);
+  border-color: rgba(0, 217, 255, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 217, 255, 0.08), 0 0 0 1px rgba(0, 217, 255, 0.15);
   transform: translateY(-6px);
 }
 
@@ -160,7 +174,12 @@ body {
     linear-gradient(rgba(0,217,255,0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0,217,255,0.04) 1px, transparent 1px);
   background-size: 60px 60px;
-  animation: gridScroll 25s linear infinite;
+}
+
+@media (min-width: 1024px) {
+  .grid-bg {
+    animation: gridScroll 25s linear infinite;
+  }
 }
 
 @keyframes gridScroll {
@@ -591,4 +610,13 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ============================================
+   GPU HARDWARE ACCELERATION FOR BLUR ORBS
+   ============================================ */
+.absolute.rounded-full[class*="blur-"] {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }

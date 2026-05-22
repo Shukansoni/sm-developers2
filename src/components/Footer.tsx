@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { Mail, Instagram, Github, ArrowUpRight, Heart, ArrowUp, MapPin, Phone } from 'lucide-react';
 
 const Footer = () => {
+  const isMobile = useIsMobile();
   const year = new Date().getFullYear();
 
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -26,9 +28,9 @@ const Footer = () => {
         {/* CTA Strip */}
         <div className="mb-20">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={isMobile ? false : { opacity: 0, y: 30 }}
+            whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
+            viewport={isMobile ? undefined : { once: true }}
             className="glass-strong rounded-3xl p-10 md:p-14 relative overflow-hidden text-center"
           >
             {/* Glow orb */}

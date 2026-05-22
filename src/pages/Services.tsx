@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import SEO from '../components/SEO';
@@ -143,6 +144,7 @@ const serviceCategories = [
 ];
 
 const Services = () => {
+  const isMobile = useIsMobile();
   const [activeTab, setActiveTab] = useState(serviceCategories[0].id);
   const [isSticky, setIsSticky] = useState(false);
 
@@ -222,10 +224,10 @@ const Services = () => {
                   
                   {/* Left/Right Intro Box */}
                   <motion.div
-                    initial={{ opacity: 0, x: isReversed ? 40 : -40 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+                    initial={isMobile ? false : { opacity: 0, x: isReversed ? 40 : -40 }}
+                    whileInView={isMobile ? undefined : { opacity: 1, x: 0 }}
+                    viewport={isMobile ? undefined : { once: true, margin: "-100px" }}
+                    transition={isMobile ? undefined : { duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
                     className="w-full lg:w-5/12"
                   >
                     <div className={`w-24 h-24 rounded-[2rem] bg-gradient-to-br ${category.gradient} flex items-center justify-center mb-8 shadow-2xl relative`}>
@@ -255,10 +257,10 @@ const Services = () => {
                       {category.services.map((service, sIdx) => (
                         <motion.div
                           key={sIdx}
-                          initial={{ opacity: 0, y: 20 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true, margin: "-50px" }}
-                          transition={{ duration: 0.5, delay: sIdx * 0.05 }}
+                          initial={isMobile ? false : { opacity: 0, y: 20 }}
+                          whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
+                          viewport={isMobile ? undefined : { once: true, margin: "-50px" }}
+                          transition={isMobile ? undefined : { duration: 0.5, delay: sIdx * 0.05 }}
                           className="glass-card rounded-2xl p-6 group cursor-default relative overflow-hidden"
                         >
                           <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${category.gradient} opacity-5 rounded-full blur-2xl group-hover:opacity-10 transition-opacity`} />

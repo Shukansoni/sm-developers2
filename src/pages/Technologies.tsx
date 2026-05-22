@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import { useIsMobile } from '../hooks/useIsMobile';
 import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import { Cpu, Shield, Zap, RefreshCw } from 'lucide-react';
@@ -41,6 +42,7 @@ const features = [
 ];
 
 const Technologies = () => {
+  const isMobile = useIsMobile();
   const [activeTab, setActiveTab] = useState('All');
 
   const filteredTech = activeTab === 'All' 
@@ -155,10 +157,10 @@ const Technologies = () => {
             {features.map((feature, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                initial={isMobile ? false : { opacity: 0, y: 30 }}
+                whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
+                viewport={isMobile ? undefined : { once: true }}
+                transition={isMobile ? undefined : { delay: i * 0.1 }}
                 className="glass-card rounded-[2rem] p-8 text-center group hover:border-cyan-500/30"
               >
                 <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500/10 to-purple-500/10 border border-white/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 group-hover:bg-cyan-500/20">

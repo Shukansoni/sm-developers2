@@ -1,4 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
@@ -60,6 +61,7 @@ const processSteps = [
 ];
 
 const Process = () => {
+  const isMobile = useIsMobile();
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -101,10 +103,10 @@ const Process = () => {
                 return (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
+                    initial={isMobile ? false : { opacity: 0, y: 50 }}
+                    whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
+                    viewport={isMobile ? undefined : { once: true, margin: "-100px" }}
+                    transition={isMobile ? undefined : { duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
                     className={`relative flex flex-col md:flex-row items-center gap-8 md:gap-0 ${isEven ? '' : 'md:flex-row-reverse'}`}
                   >
                     

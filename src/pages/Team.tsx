@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useIsMobile } from '../hooks/useIsMobile';
 import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import { Github, Instagram, Mail, Phone, Code2, ExternalLink } from 'lucide-react';
@@ -30,6 +31,7 @@ const teamMembers = [
 ];
 
 const Team = () => {
+  const isMobile = useIsMobile();
   return (
     <div className="relative bg-[#0A1628]">
       <SEO 
@@ -56,10 +58,10 @@ const Team = () => {
             {teamMembers.map((member, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2, duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
+                initial={isMobile ? false : { opacity: 0, y: 50 }}
+                whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
+                viewport={isMobile ? undefined : { once: true }}
+                transition={isMobile ? undefined : { delay: index * 0.2, duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
                 className="group relative"
               >
                 {/* Main Card */}

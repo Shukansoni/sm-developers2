@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { useIsMobile } from '../hooks/useIsMobile';
 import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import { Star, Quote, ChevronLeft, ChevronRight, Users, MessageCircle } from 'lucide-react';
@@ -56,6 +57,7 @@ const testimonials = [
 ];
 
 const Testimonials = () => {
+  const isMobile = useIsMobile();
   const [activeIndex, setActiveIndex] = useState(0);
 
   // Auto-play carousel
@@ -209,10 +211,10 @@ const Testimonials = () => {
             {testimonials.map((testimonial, i) => (
               <motion.div
                 key={testimonial.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                initial={isMobile ? false : { opacity: 0, y: 30 }}
+                whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
+                viewport={isMobile ? undefined : { once: true }}
+                transition={isMobile ? undefined : { delay: i * 0.1 }}
                 className="glass-card rounded-3xl p-8 group hover:border-cyan-500/30 transition-all duration-500 flex flex-col h-full"
               >
                 <div className="flex items-center gap-4 mb-6">

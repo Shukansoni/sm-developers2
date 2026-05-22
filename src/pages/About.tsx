@@ -1,4 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
@@ -34,6 +35,7 @@ const whyChooseUs = [
 ];
 
 const About = () => {
+  const isMobile = useIsMobile();
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -61,10 +63,10 @@ const About = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left */}
             <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+              initial={isMobile ? false : { opacity: 0, x: -40 }}
+              whileInView={isMobile ? undefined : { opacity: 1, x: 0 }}
+              viewport={isMobile ? undefined : { once: true }}
+              transition={isMobile ? undefined : { duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
             >
               <h2 className="font-orbitron text-4xl lg:text-5xl font-black mb-8 leading-tight">
                 A Premium Digital Agency <br />
@@ -89,10 +91,10 @@ const About = () => {
 
             {/* Right Visual */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, rotateY: -15 }}
-              whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, ease: [0.4, 0, 0.2, 1] }}
+              initial={isMobile ? false : { opacity: 0, scale: 0.9, rotateY: -15 }}
+              whileInView={isMobile ? undefined : { opacity: 1, scale: 1, rotateY: 0 }}
+              viewport={isMobile ? undefined : { once: true }}
+              transition={isMobile ? undefined : { duration: 1, ease: [0.4, 0, 0.2, 1] }}
               className="relative perspective-1000"
             >
               <div className="glass-strong rounded-[2.5rem] p-8 border border-cyan-500/20 shadow-2xl relative z-10" style={{ transformStyle: 'preserve-3d' }}>
@@ -137,9 +139,9 @@ const About = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid md:grid-cols-2 gap-8">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={isMobile ? false : { opacity: 0, y: 30 }}
+              whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
+              viewport={isMobile ? undefined : { once: true }}
               className="glass-card rounded-[2.5rem] p-12 relative overflow-hidden group"
             >
               <div className="absolute top-0 right-0 w-36 h-36 md:w-64 md:h-64 bg-cyan-500/10 rounded-full blur-[50px] md:blur-[80px] group-hover:bg-cyan-500/20 transition-colors duration-500" />
@@ -155,10 +157,10 @@ const About = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
+              initial={isMobile ? false : { opacity: 0, y: 30 }}
+              whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
+              viewport={isMobile ? undefined : { once: true }}
+              transition={isMobile ? undefined : { delay: 0.1 }}
               className="glass-card rounded-[2.5rem] p-12 relative overflow-hidden group"
             >
               <div className="absolute top-0 right-0 w-36 h-36 md:w-64 md:h-64 bg-purple-500/10 rounded-full blur-[50px] md:blur-[80px] group-hover:bg-purple-500/20 transition-colors duration-500" />
@@ -190,10 +192,10 @@ const About = () => {
             {whyChooseUs.map((item, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                initial={isMobile ? false : { opacity: 0, y: 30 }}
+                whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
+                viewport={isMobile ? undefined : { once: true }}
+                transition={isMobile ? undefined : { delay: i * 0.1 }}
                 className="service-card glass rounded-3xl p-8 text-center group"
               >
                 <div className="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-cyan-500/10 to-purple-500/10 border border-white/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
@@ -229,9 +231,9 @@ const About = () => {
               {timeline.map((item, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
+                  initial={isMobile ? false : { opacity: 0, y: 30 }}
+                  whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
+                  viewport={isMobile ? undefined : { once: true, margin: "-100px" }}
                   className={`relative flex items-center justify-between md:justify-normal gap-8 md:gap-0 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
                 >
                   {/* Content Box */}
