@@ -4,6 +4,8 @@ import SEO from '../components/SEO';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import { ExternalLink, ArrowRight, Globe, Code2, Zap, MonitorPlay } from 'lucide-react';
+import harvinImg from '../assets/harvin_rubtech.png';
+import lizImg from '../assets/liz_curtains.png';
 
 interface Project {
   id: number;
@@ -24,7 +26,7 @@ const projects: Project[] = [
     category: 'Business Website',
     description: 'A premium industrial rubber products website showcasing their comprehensive product catalog with modern design and seamless user experience. Includes a custom CMS for product management.',
     url: 'https://harvinrubtech.com/',
-    image: 'https://images.unsplash.com/photo-1565514020179-026b92b84bb6?w=1200&auto=format&fit=crop&q=80',
+    image: harvinImg,
     techStack: ['React', 'Tailwind CSS', 'Node.js', 'MongoDB'],
     features: ['Product Catalog', 'Responsive Design', 'Contact System', 'SEO Optimized'],
     color: 'from-cyan-400 to-blue-500'
@@ -35,7 +37,7 @@ const projects: Project[] = [
     category: 'E-Commerce Website',
     description: 'An elegant e-commerce platform for premium curtains and home decor featuring product galleries, shopping cart, and secure checkout system. Fully integrated with inventory management.',
     url: 'https://www.lizcurtain.com/',
-    image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=1200&auto=format&fit=crop&q=80',
+    image: lizImg,
     techStack: ['React', 'PHP', 'MySQL', 'Payment Gateway'],
     features: ['E-Commerce', 'Product Gallery', 'Secure Checkout', 'Admin Panel'],
     color: 'from-purple-400 to-pink-500'

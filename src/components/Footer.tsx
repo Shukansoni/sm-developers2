@@ -124,11 +124,20 @@ const Footer = () => {
           <div>
             <h3 className="font-orbitron text-xs font-semibold text-white uppercase tracking-widest mb-6">Services</h3>
             <ul className="space-y-3">
-              {['Web Development', 'Software Development', 'E-Commerce', 'AI & Automation', 'Digital Marketing', 'SEO Optimization', 'Graphics & Media'].map(s => (
-                <li key={s}>
-                  <Link to="/services" className="group flex items-center gap-2 font-space text-sm text-gray-500 hover:text-cyan-400 transition-colors duration-300">
+              {[
+                { name: 'Hotel Reputation Management', path: '/services#hotel-reputation' },
+                { name: 'Web Development', path: '/services' },
+                { name: 'Software Development', path: '/services' },
+                { name: 'E-Commerce', path: '/services' },
+                { name: 'AI & Automation', path: '/services' },
+                { name: 'Digital Marketing', path: '/services' },
+                { name: 'SEO Optimization', path: '/services' },
+                { name: 'Graphics & Media', path: '/services' },
+              ].map(s => (
+                <li key={s.name}>
+                  <Link to={s.path} className="group flex items-center gap-2 font-space text-sm text-gray-500 hover:text-cyan-400 transition-colors duration-300">
                     <ArrowUpRight size={13} className="opacity-0 group-hover:opacity-100 transition-opacity -rotate-45 text-cyan-400" />
-                    {s}
+                    {s.name}
                   </Link>
                 </li>
               ))}

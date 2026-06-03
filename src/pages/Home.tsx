@@ -4,7 +4,7 @@ import SEO from '../components/SEO';
 import {
   Code2, Globe, Rocket, Users, Layers, ArrowRight, Zap, Shield, Sparkles,
   Terminal, Database, Cloud, Bot, TrendingUp, ChevronDown, CheckCircle2,
-  MonitorSmartphone, Palette, Layout
+  MonitorSmartphone, Palette, Layout, Hotel, Star
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useIsMobile } from '../hooks/useIsMobile';
@@ -17,10 +17,11 @@ const stats = [
 ];
 
 const features = [
-  { icon: Globe, title: 'Web Development', desc: 'Stunning, responsive websites that convert visitors into customers.' },
-  { icon: Code2, title: 'Software Solutions', desc: 'Custom software built for your unique business needs.' },
-  { icon: Bot, title: 'AI & Automation', desc: 'Intelligent automation systems that streamline operations.' },
-  { icon: TrendingUp, title: 'Digital Growth', desc: 'Data-driven strategies to scale your digital presence.' },
+  { icon: Globe, title: 'Web Development', desc: 'Stunning, responsive websites that convert visitors into customers.', color: '#00D9FF' },
+  { icon: Code2, title: 'Software Solutions', desc: 'Custom software built for your unique business needs.', color: '#3B82F6' },
+  { icon: Bot, title: 'AI & Automation', desc: 'Intelligent automation systems that streamline operations.', color: '#8B5CF6' },
+  { icon: TrendingUp, title: 'Digital Growth', desc: 'Data-driven strategies to scale your digital presence.', color: '#4ADE80' },
+  { icon: Hotel, title: 'Hotel Reputation', desc: 'Boost bookings with strategic Google review management & profile optimization.', color: '#F59E0B', isNew: true },
 ];
 
 const codeLines = [
@@ -283,7 +284,7 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {features.map((feature, i) => (
               <motion.div
                 key={i}
@@ -291,14 +292,36 @@ const Home = () => {
                 whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
                 viewport={isMobile ? undefined : { once: true }}
                 transition={isMobile ? undefined : { delay: i * 0.1 }}
-                className="service-card glass rounded-3xl p-8 group flex flex-col"
+                className="service-card glass rounded-3xl p-8 group flex flex-col relative overflow-hidden"
               >
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/10 to-purple-500/10 border border-white/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  <feature.icon size={26} className="text-cyan-400 group-hover:text-purple-400 transition-colors" />
+                {/* Colored glow orb per card */}
+                <div
+                  className="absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none"
+                  style={{ background: feature.color }}
+                />
+
+                {/* "New" badge for Hotel Reputation */}
+                {'isNew' in feature && feature.isNew && (
+                  <span className="absolute top-4 right-4 text-[10px] font-space font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border"
+                    style={{ color: feature.color, borderColor: `${feature.color}55`, background: `${feature.color}15` }}
+                  >
+                    New
+                  </span>
+                )}
+
+                <div
+                  className="w-14 h-14 rounded-2xl border border-white/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
+                  style={{ background: `${feature.color}18` }}
+                >
+                  <feature.icon size={26} style={{ color: feature.color }} className="transition-colors" />
                 </div>
                 <h3 className="font-orbitron text-xl font-bold text-white mb-3">{feature.title}</h3>
                 <p className="font-space text-gray-400 text-sm leading-relaxed mb-6 flex-1">{feature.desc}</p>
-                <Link to="/services" className="inline-flex items-center text-sm font-space font-semibold text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity">
+                <Link
+                  to={`/services#${'isNew' in feature && feature.isNew ? 'hotel-reputation' : 'web-dev'}`}
+                  className="inline-flex items-center text-sm font-space font-semibold opacity-0 group-hover:opacity-100 transition-opacity"
+                  style={{ color: feature.color }}
+                >
                   Learn More <ArrowRight size={14} className="ml-1" />
                 </Link>
               </motion.div>
