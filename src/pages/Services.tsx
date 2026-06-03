@@ -9,7 +9,8 @@ import {
   Monitor, Layers, FileText, RefreshCw, Database, Settings, Users,
   BarChart3, CreditCard, Package, UserCheck, TrendingUp, Share2,
   Instagram, Hexagon, BookOpen, Video, PlayCircle, Paintbrush, Layout,
-  MessageSquare, MessageCircle, Workflow, Plug, Brain, ChevronRight, ArrowRight
+  MessageSquare, MessageCircle, Workflow, Plug, Brain, ChevronRight, ArrowRight,Hotel,
+  Star,ShieldCheck,CalendarCheck,MapPinned,MessageSquareWarning
 } from 'lucide-react';
 
 // Custom icons
@@ -23,6 +24,23 @@ function Eye(props: any) { return <svg {...props} viewBox="0 0 24 24" fill="none
 function LinkIcon(props: any) { return <svg {...props} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>; }
 
 const serviceCategories = [
+    {
+  id: 'hotel-reputation',
+  title: 'Hotel Reputation Management',
+  icon: Hotel,
+  description:
+    'Transform your hotel’s online reputation and attract more bookings through strategic Google review management and profile optimization.',
+  gradient: 'from-amber-400 via-orange-500 to-blue-600',
+  colorHex: '#F59E0B',
+  services: [
+    { icon: Star, name: 'Professional Review Management' },
+    { icon: MessageSquareWarning, name: 'Negative Review Response Strategy' },
+    { icon: TrendingUp, name: 'Increase Positive Customer Reviews' },
+    { icon: MapPinned, name: 'Google Business Profile Optimization' },
+    { icon: ShieldCheck, name: 'Trust & Credibility Building' },
+    { icon: CalendarCheck, name: 'More Direct Hotel Bookings' },
+  ]
+},
   {
     id: 'web-dev',
     title: 'Website Development',
@@ -108,6 +126,7 @@ const serviceCategories = [
       { icon: Share2, name: 'Social Media Marketing' },
     ]
   },
+
   {
     id: 'graphics',
     title: 'Graphics & Media',
@@ -149,33 +168,53 @@ const Services = () => {
   const [isSticky, setIsSticky] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Offset for sticky header
-      setIsSticky(window.scrollY > 400);
+  const handleScroll = () => {
+    setIsSticky(window.scrollY > 400);
 
-      // Scroll spy to update active tab based on scroll position
-      const sections = serviceCategories.map(cat => document.getElementById(cat.id));
-      const scrollPosition = window.scrollY + 200; // Offset
+    const scrollPosition = window.scrollY + 250;
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveTab(section.id);
-          break;
-        }
+    let currentId = serviceCategories[0].id;
+
+    for (const category of serviceCategories) {
+      const section = document.getElementById(category.id);
+
+      if (section && scrollPosition >= section.offsetTop) {
+        currentId = category.id;
       }
-    };
+    }
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    setActiveTab(currentId);
+  };
+
+  window.addEventListener("scroll", handleScroll, {
+    passive: true,
+  });
+
+  handleScroll();
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+  };
+}, []);
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      window.scrollTo({ top: el.offsetTop - 120, behavior: 'smooth' });
-    }
-  };
+  setActiveTab(id);
+
+  const element = document.getElementById(id);
+
+  if (element) {
+    const yOffset = -120;
+    const y =
+      element.getBoundingClientRect().top +
+      window.pageYOffset +
+      yOffset;
+
+    window.scrollTo({
+      top: y,
+      behavior: "smooth",
+    });
+  }
+};
 
   return (
     <div className="relative bg-[#0A1628]">
